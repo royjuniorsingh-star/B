@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Nounou 💕</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #ffe4ec, #fff7fb);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.97);
+        padding: 48px;
+        border-radius: 28px;
+        text-align: center;
+        max-width: 540px;
+        box-shadow: 0 12px 40px rgba(255, 105, 135, 0.18);
+        animation: fadeIn 1.4s ease;
+    }
+
+    h1 {
+        color: #ff4d88;
+        margin-bottom: 10px;
+        font-size: 32px;
+    }
+
+    .arabic {
+        font-size: 22px;
+        color: #ff6b9a;
+        margin-bottom: 20px;
+    }
+
+    p {
+        color: #555;
+        line-height: 1.75;
+        font-size: 18px;
+    }
+
+    button {
+        margin-top: 15px;
+        padding: 12px 26px;
+        border: none;
+        border-radius: 20px;
+        background: #ff4d88;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #ff2f73;
+        transform: scale(1.05);
+    }
+
+    .hidden {
+        display: none;
+        margin-top: 18px;
+    }
+
+    .heart {
+        position: fixed;
+        font-size: 20px;
+        animation: floatUp 6s linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+        from {
+            transform: translateY(100vh);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-10vh);
+            opacity: 0;
+        }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.92); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    .signature {
+        margin-top: 20px;
+        color: #ff4d88;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>💗 My Nounou 💗</h1>
+    <div class="arabic">أحبك يا نونو 🤍</div>
+
+    <p>
+        Hey my beautiful wife 🥺💕<br><br>
+        I made this just to remind you of something very simple but very real…
+    </p>
+
+    <button onclick="showMessage()">Click me baby 💕</button>
+
+    <div id="loveMsg" class="hidden">
+        <p>
+            I love you so, so much ❤️<br><br>
+
+            You are my happiness, my peace, and the sweetest part of my life.  
+            Even when you're a little mad or quiet… my heart is still completely yours 🤍<br><br>
+
+            I'm always trying my best for us, insha’Allah 🤲<br><br>
+
+            And my love… I'm really excited to spend time with you tonight 🥰✨<br><br>
+
+            <b>You are my everything, Nounou.</b> 💞
+        </p>
+
+        <div class="signature">
+            — Your husband forever 💕
+        </div>
+    </div>
+</div>
+
+<script>
+function showMessage() {
+    document.getElementById("loveMsg").style.display = "block";
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 350);
+</script>
+
+</body>
+</html>
